@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../../trigger/node-processors/index.ts"],
+  "sourcesContent": ["import { processTextInput } from \"./text-input.js\";\r\nimport { processLLM } from \"./llm-processor.js\";\r\nimport { processFileUpload } from \"./file-upload.js\";\r\nimport { processCropImage } from \"./crop-image.js\";\r\nimport { processVideo } from \"./video-processor.js\";\r\n\r\nexport interface NodeProcessor {\r\n  (nodeData: any, inputs: Record<string, any>): Promise<any>;\r\n}\r\n\r\nexport const nodeProcessors: Record<string, NodeProcessor> = {\r\n  // Map frontend node types to processors\r\n  text: processTextInput,\r\n  uploadImage: processFileUpload,\r\n  uploadVideo: processFileUpload,\r\n  llm: processLLM,\r\n  cropImage: processCropImage,\r\n  extractFrame: processVideo,\r\n};\r\n\r\nexport function getProcessor(nodeType: string): NodeProcessor | null {\r\n  return nodeProcessors[nodeType] || null;\r\n}\r\n"],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;AAAA;AAUO,IAAM,iBAAgD;AAAA;AAAA,EAE3D,MAAM;AAAA,EACN,aAAa;AAAA,EACb,aAAa;AAAA,EACb,KAAK;AAAA,EACL,WAAW;AAAA,EACX,cAAc;AAChB;AAEO,SAAS,aAAa,UAAwC;AACnE,SAAO,eAAe,QAAQ,KAAK;AACrC;AAFgB;",
+  "names": []
+}

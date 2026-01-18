@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../../trigger/node-processors/text-input.ts"],
+  "sourcesContent": ["import { logger } from \"@trigger.dev/sdk/v3\";\r\n\r\nexport async function processTextInput(\r\n  nodeData: any,\r\n  inputs: Record<string, any>\r\n): Promise<string> {\r\n  logger.info(\"Processing text input node\", { nodeData });\r\n\r\n  // Text input nodes provide their own data, no upstream inputs needed\r\n  const text = nodeData.text || \"\";\r\n\r\n  return text;\r\n}\r\n"],
+  "mappings": ";;;;;;;;;AAAA;AAEA,eAAsB,iBACpB,UACA,QACiB;AACjB,SAAO,KAAK,8BAA8B,EAAE,SAAS,CAAC;AAGtD,QAAM,OAAO,SAAS,QAAQ;AAE9B,SAAO;AACT;AAVsB;",
+  "names": []
+}

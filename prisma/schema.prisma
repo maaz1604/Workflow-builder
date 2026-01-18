@@ -1,0 +1,79 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  clerkId   String   @unique
+  email     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  workflows Workflow[]
+}
+
+model Workflow {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  nodes       Json     // React Flow nodes
+  edges       Json     // React Flow edges
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  history WorkflowHistory[]
+  runs    WorkflowRun[]
+
+  @@index([userId])
+}
+
+model WorkflowHistory {
+  id         String   @id @default(cuid())
+  workflowId String
+  workflow   Workflow @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+  nodes      Json
+  edges      Json
+  createdAt  DateTime @default(now())
+
+  @@index([workflowId])
+}
+
+model WorkflowRun {
+  id         String   @id @default(cuid())
+  workflowId String
+  workflow   Workflow @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+  status     String   // "running" | "completed" | "failed"
+  startedAt  DateTime @default(now())
+  completedAt DateTime?
+
+  nodeExecutions NodeExecution[]
+
+  @@index([workflowId])
+}
+
+model NodeExecution {
+  id            String      @id @default(cuid())
+  runId         String
+  run           WorkflowRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  nodeId        String      // React Flow node ID
+  nodeType      String      // "text" | "uploadImage" | "uploadVideo" | "llm" | "cropImage" | "extractFrame"
+  status        String      // "pending" | "running" | "completed" | "failed"
+  input         Json?
+  output        Json?
+  error         String?
+  startedAt     DateTime    @default(now())
+  completedAt   DateTime?
+  triggerTaskId String?     // Trigger.dev task ID
+
+  @@index([runId])
+  @@index([nodeId])
+}

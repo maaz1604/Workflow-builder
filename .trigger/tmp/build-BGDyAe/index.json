@@ -1,0 +1,34 @@
+{
+  "configPath": "C:\\Users\\ACER\\.gemini\\antigravity\\scratch\\workflow-builder\\.trigger\\tmp\\build-rB4TpA\\.gemini\\antigravity\\scratch\\workflow-builder\\trigger.config.mjs",
+  "customConditions": [
+  ],
+  "queues": [
+  ],
+  "runtime": "node",
+  "runtimeVersion": "22.16.0",
+  "tasks": [
+    {
+      "entryPoint": "C:\\Users\\ACER\\.gemini\\antigravity\\scratch\\workflow-builder\\.trigger\\tmp\\build-rB4TpA\\.gemini\\antigravity\\scratch\\workflow-builder\\trigger\\workflow-execution.mjs",
+      "filePath": "trigger/workflow-execution.ts",
+      "id": "execute-workflow",
+      "maxDuration": 300,
+      "retry": {
+        "factor": 2,
+        "maxAttempts": 3,
+        "maxTimeoutInMs": 10000,
+        "minTimeoutInMs": 1000,
+        "randomize": true
+      }
+    }
+  ],
+  "timings": {
+    "trigger/node-processors/crop-image.ts": 2.108099999999979,
+    "trigger/node-processors/file-upload.ts": 1.8367999999999824,
+    "trigger/node-processors/index.ts": 1.9549000000000092,
+    "trigger/node-processors/llm-processor.ts": 1.3620000000000232,
+    "trigger/node-processors/text-input.ts": 1.483699999999999,
+    "trigger/node-processors/video-processor.ts": 73.36169999999998,
+    "trigger/workflow-execution.ts": 57.844100000000026
+  },
+  "workerEntryPoint": "C:\\Users\\ACER\\.gemini\\antigravity\\scratch\\workflow-builder\\.trigger\\tmp\\build-rB4TpA\\AppData\\Local\\npm-cache\\_npx\\f51a09bd0abf5f10\\node_modules\\trigger.dev\\dist\\esm\\entryPoints\\dev-run-worker.mjs"
+}

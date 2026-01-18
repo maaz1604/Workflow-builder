@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../../trigger/node-processors/file-upload.ts"],
+  "sourcesContent": ["import { logger } from \"@trigger.dev/sdk/v3\";\r\n\r\nexport async function processFileUpload(\r\n  nodeData: any,\r\n  inputs: Record<string, any>\r\n): Promise<any> {\r\n  logger.info(\"Processing file upload node\", { nodeData });\r\n\r\n  // File upload nodes provide their file URL/data\r\n  const fileUrl = nodeData.fileUrl || nodeData.url || \"\";\r\n  const fileName = nodeData.fileName || \"uploaded_file\";\r\n  const fileType = nodeData.fileType || nodeData.mimeType || \"\";\r\n\r\n  return {\r\n    url: fileUrl,\r\n    name: fileName,\r\n    type: fileType,\r\n    data: nodeData,\r\n  };\r\n}\r\n"],
+  "mappings": ";;;;;;;;;AAAA;AAEA,eAAsB,kBACpB,UACA,QACc;AACd,SAAO,KAAK,+BAA+B,EAAE,SAAS,CAAC;AAGvD,QAAM,UAAU,SAAS,WAAW,SAAS,OAAO;AACpD,QAAM,WAAW,SAAS,YAAY;AACtC,QAAM,WAAW,SAAS,YAAY,SAAS,YAAY;AAE3D,SAAO;AAAA,IACL,KAAK;AAAA,IACL,MAAM;AAAA,IACN,MAAM;AAAA,IACN,MAAM;AAAA,EACR;AACF;AAjBsB;",
+  "names": []
+}
